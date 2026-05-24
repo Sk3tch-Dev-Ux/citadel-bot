@@ -1,8 +1,12 @@
 /**
  * Bot configuration from environment variables.
+ *
+ * Reads .env from the bot's own directory. (Previously this loaded ../.env
+ * because the bot lived inside the Citadel Agent monorepo and shared the
+ * Agent's .env file. Now that citadel-bot is its own repo, .env lives next
+ * to bot.js.)
  */
-const path = require('path');
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+require('dotenv').config();
 
 const CONFIG = {
   token: process.env.DISCORD_BOT_TOKEN,

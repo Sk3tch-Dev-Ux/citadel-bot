@@ -18,7 +18,7 @@ The bot itself does not talk to DayZ directly — it routes Discord interactions
 
 ```bash
 npm install
-cp .env.example .env   # add DISCORD_BOT_TOKEN, DISCORD_BOT_API_KEY, API_BASE_URL
+cp .env.example .env   # fill in the values
 npm start
 ```
 
@@ -27,8 +27,16 @@ Required env vars:
 | Variable | Purpose |
 |---|---|
 | `DISCORD_BOT_TOKEN` | From the Discord developer portal |
-| `DISCORD_BOT_API_KEY` | Shared secret matching the Agent / Cloud API |
-| `API_BASE_URL` | Where to find the Agent or Cloud API (e.g. `http://localhost:3001` or `https://api.citadels.cc`) |
+| `DISCORD_CLIENT_ID` | Discord application client ID |
+| `DISCORD_BOT_API_KEY` | Shared secret matching the Agent / Cloud API (`DISCORD_BOT_API_KEY` in the Agent's `.env`) |
+| `PANEL_API_URL` | Where to find the Agent or Cloud API (default `http://localhost:3001`) |
+
+Optional:
+
+| Variable | Purpose |
+|---|---|
+| `DISCORD_GUILD_ID` | Pin slash-command registration to one guild (faster than global) |
+| `DISCORD_ADMIN_ROLE_ID` | Discord role that gates admin commands (fail-closed) |
 
 See `config.js` for the full configuration surface.
 
